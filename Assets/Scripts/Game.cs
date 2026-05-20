@@ -7,9 +7,9 @@ public partial class Game : MonoBehaviour
 {
     public GameObject _gameArea;
     
-    private int currentRound = 0;
+    private int _currentRound = 0;
     private GameData _gameData;
-    
+    private GameObject  _levelPrefab;
     void Start()
     {
         StartGame("quiz1");
@@ -29,8 +29,7 @@ public partial class Game : MonoBehaviour
             
             Addressables.Release(handle);
         }
-       // _gameplayScene = GameObject.Instantiate( obj.Result);
-       // _gameplayScene.transform.SetParent(_gamePlay.transform);
+    
     }
 
     private void LoadGame(string levelName = null)
@@ -41,9 +40,21 @@ public partial class Game : MonoBehaviour
     private void OnLoadLevelDone(AsyncOperationHandle<GameObject> obj)
     {
         var level = new LevelFactory();
-        var gamePrefab = level.BuildLevel(obj.Result, _gameData.Rounds[currentRound]);
-     
-        gamePrefab.transform.SetParent(_gameArea.transform, false);
-        
+        _levelPrefab = level.BuildLevel(obj.Result, _gameData.Rounds[_currentRound]);
+        _levelPrefab.transform.SetParent(_gameArea.transform, false);
+        _levelPrefab.GetComponent<Level>().LevelCompletedEvent += TransitonLevel;
+    }
+
+    private void TransitonLevel()
+    {
+        if (_currentRound > _gameData.Rounds.Length - 1)
+        {
+            //move to endscreen
+        }
+        else
+        {
+            _currentRound++;
+            _levelPrefab.GetComponent<Level>().PopulateLevel(_gameData.Rounds[_currentRound]);
+        }
     }
 }

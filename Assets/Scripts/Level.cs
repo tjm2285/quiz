@@ -1,17 +1,30 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.AddressableAssets.HostingServices;
 using UnityEngine;
 
 public class Level : MonoBehaviour
 {
     public TMPro.TMP_Text question;
     public TMPro.TMP_Text targetLetter;
+    public TMPro.TMP_Text feedbackText;
     public GameObject[] buttons;
     
     private string correctAnswer;
     private int tries = 0;
+    private bool inFeedback = false;
+    
+    public delegate void LevelCompleteHandler();
+    public event LevelCompleteHandler LevelCompletedEvent;    
+    
     public void Initilize(RoundData data)
+    {
+       
+        PopulateLevel(data);
+    }
+
+    public void PopulateLevel(RoundData data)
     {
         question.text = data.Question;
         targetLetter.text = data.TargetLetter;
@@ -30,32 +43,63 @@ public class Level : MonoBehaviour
             buttons[i].GetComponent<SimpleButton>().SimpleButtonPressedChanged += ValidateAnswer;
         }
     }
-
-    private void ValidateAnswer(string buttonValue)
+    private void ValidateAnswer(SimpleButton button,  string buttonValue)
     {
+        if (inFeedback) return;
         tries++;
+        inFeedback = true;
         if (correctAnswer == buttonValue)
         {
             //good job
-            Debug.Log("Correct");
-            DoCorrectAnwser();
+            button.SetColors(Color.green);
+            SetFeedbackText( "That's Correct: Good Job", Color.green);
+            StartCoroutine(EndLevel());
         }
         else
         {
             //try again
-            Debug.Log("InCorrect");
-            DoIncorrectAnswer();
+            button.SetColors(Color.red);
+            SetFeedbackText("Sorry that's incorrect: Try Again", Color.red);
+            ResetLevel();
         }
     }
 
-    private void DoIncorrectAnswer()
+    IEnumerator EndLevel()
     {
-        throw new NotImplementedException();
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            buttons[i].GetComponent<SimpleButton>().SimpleButtonPressedChanged -= ValidateAnswer;
+        }
+        
+        yield return new WaitForSeconds(1);
+        LevelCompletedEvent?.Invoke();
+        SetFeedbackText("--------", Color.white);
+        foreach (var button in buttons)
+        {
+            button.GetComponent<SimpleButton>().SetColors(Color.white);
+        }
+        inFeedback = false;
     }
 
-    private void DoCorrectAnwser()
+    private void ResetLevel()
     {
-        throw new NotImplementedException();
+        StartCoroutine(WaitForCamera());
+    }
+    IEnumerator WaitForCamera()
+    {
+        yield return new WaitForSeconds(1);
+        SetFeedbackText("--------", Color.white);
+        foreach (var button in buttons)
+        {
+            button.GetComponent<SimpleButton>().SetColors(Color.white);
+        }
+
+        inFeedback = false;
+    }
+    private void SetFeedbackText(string text, Color color)
+    {
+        feedbackText.text = text;
+        feedbackText.color = color;
     }
 
     public static void Shuffle<T>(IList<T> ts) {
