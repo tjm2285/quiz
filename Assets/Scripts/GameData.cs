@@ -21,6 +21,8 @@ public class GameData
 
 public class RoundData
 {
+    [JsonProperty("targetLetter")]
+    public string TargetLetter;
     [JsonProperty("question")]
     public string Question;
     [JsonProperty("answer")]

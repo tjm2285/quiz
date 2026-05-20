@@ -6,6 +6,7 @@ using UnityEngine;
 public class Level : MonoBehaviour
 {
     public TMPro.TMP_Text question;
+    public TMPro.TMP_Text targetLetter;
     public GameObject[] buttons;
     
     private string correctAnswer;
@@ -13,6 +14,7 @@ public class Level : MonoBehaviour
     public void Initilize(RoundData data)
     {
         question.text = data.Question;
+        targetLetter.text = data.TargetLetter;
         correctAnswer = data.Answer;
         List<String> answers = new List<string>();
         answers.Add(data.Answer);
@@ -29,10 +31,10 @@ public class Level : MonoBehaviour
         }
     }
 
-    private void ValidateAnswer(string buttonvalue)
+    private void ValidateAnswer(string buttonValue)
     {
         tries++;
-        if (correctAnswer == buttonvalue)
+        if (correctAnswer == buttonValue)
         {
             //good job
             Debug.Log("Correct");
