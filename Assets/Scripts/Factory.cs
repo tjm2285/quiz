@@ -2,5 +2,5 @@
 public abstract class Factory : MonoBehaviour
 {
     private string _gameType;
-    public abstract GameObject BuildLevel(string levelName, RoundData data);
+    public abstract GameObject BuildLevel(GameObject level, RoundData data);
 }

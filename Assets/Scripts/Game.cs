@@ -22,14 +22,10 @@ public partial class Game : MonoBehaviour
     {
         if (handle.Status == AsyncOperationStatus.Succeeded)
         {
-            
             string rawJson = handle.Result.text;
             
             _gameData = JsonConvert.DeserializeObject<GameData>(rawJson);
-            LoadGame();
-           // string updatedJson = JsonUtility.ToJson(data, true); 
-           // Debug.Log("Serialized JSON: " + updatedJson);
-
+            LoadGame(_gameData.gameType);
             
             Addressables.Release(handle);
         }
@@ -37,9 +33,16 @@ public partial class Game : MonoBehaviour
        // _gameplayScene.transform.SetParent(_gamePlay.transform);
     }
 
-    private void LoadGame()
+    private void LoadGame(string levelName = null)
+    {
+        Addressables.LoadAssetAsync<GameObject>(levelName).Completed += OnLoadLevelDone;
+    }
+
+    private void OnLoadLevelDone(AsyncOperationHandle<GameObject> obj)
     {
         var level = new LevelFactory();
-        var gamePrefab = level.BuildLevel(_gameData.gameType, _gameData.Rounds[currentRound]);
+        var gamePrefab = level.BuildLevel(obj.Result, _gameData.Rounds[currentRound]);
+        gamePrefab.transform.SetParent(_gameArea.transform);
+        
     }
 }

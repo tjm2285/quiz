@@ -17,6 +17,11 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 2f892c1fdc015454ea979a1319c2543a
   m_SerializeEntries:
+  - m_GUID: 25f689218100f674aa9015ddf7e51f16
+    m_Address: SimpleQuizLayout
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c74ddfba6abbb6d4f88738c0ea472063
     m_Address: quiz1
     m_ReadOnly: 0
