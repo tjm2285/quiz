@@ -7,7 +7,7 @@ public class Level : MonoBehaviour
 {
     public TMPro.TMP_Text question;
     public GameObject[] buttons;
-    // Start is called before the first frame update
+    
     public void Initilize(RoundData data)
     {
         question.text = data.Question;
@@ -21,7 +21,6 @@ public class Level : MonoBehaviour
         Shuffle(answers);
         for (int i = 0; i < buttons.Length; i++)
         {
-            Debug.Log(answers[i]);
             buttons[i].GetComponent<SimpleButton>().SetText(answers[i]);
         }
     }

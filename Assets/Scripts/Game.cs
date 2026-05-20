@@ -42,7 +42,8 @@ public partial class Game : MonoBehaviour
     {
         var level = new LevelFactory();
         var gamePrefab = level.BuildLevel(obj.Result, _gameData.Rounds[currentRound]);
-        gamePrefab.transform.SetParent(_gameArea.transform);
+     
+        gamePrefab.transform.SetParent(_gameArea.transform, false);
         
     }
 }

@@ -11,6 +11,4 @@ public class LevelFactory : Factory
         newLevel.GetComponent<Level>().Initilize(data);
         return newLevel;
     }
-
-   
 }
