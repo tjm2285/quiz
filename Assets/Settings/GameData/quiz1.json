@@ -1,0 +1,32 @@
+{
+  "gameTypePrefabName": "SimpleQuizLayout",
+  
+  "rounds": [
+    {
+      "question": "Which word starts with the letter A?",
+      "answer": "Ant",
+      "distractors": ["Bee", "Ear"]
+    },
+    {
+      "question": "Which word starts with the letter D?",
+      "answer": "Deer",
+      "distractors": ["Green", "Lime"]
+    },
+    {
+      "question": "Which word starts with the letter M?",
+      "answer": "Map",
+      "distractors": ["Cat", "Bat"]
+    },
+    {
+      "question": "Which word starts with the letter R?",
+      "answer": "Ram",
+      "distractors": ["Pea", "Ham"]
+    },
+     {
+      "question": "Which word starts with the letter C?",
+      "answer": "Cat",
+      "distractors": ["Leg", "Rug"]
+    }
+    
+  ]
+}
