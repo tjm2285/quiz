@@ -64,13 +64,10 @@ public class GameState : IState
     {
         if (_currentRound >= _gameData.Rounds.Length - 1)
         {
-            ScoreData.CorrectAnswers++;
-            
             GameCompletedEvent?.Invoke();
         }
         else
         {
-            ScoreData.IncorrectAnswers++;
             _currentRound++;
             _levelPrefab.GetComponent<Level>().PopulateLevel(_gameData.Rounds[_currentRound]);
         }
@@ -78,6 +75,5 @@ public class GameState : IState
     public void Exit()
     {
         _levelPrefab.SetActive(false);
-        Debug.Log("exiting test state");
     }
 }

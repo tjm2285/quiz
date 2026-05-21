@@ -1,21 +1,26 @@
-﻿using UnityEngine;
+﻿using System;
+using Newtonsoft.Json;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 public class ScoreScreenState : IState
 {
-    //Unit owner;
-
-    //public GameState(Unit owner) { this.owner = owner; }
-
-    public void Enter()
-    {
-        Debug.Log("entering test state");
-    }
-
+    private GameObject  _gameArea;
+    private GameObject  _levelPrefab;
+    
     public void Enter(GameObject self)
     {
-        Debug.Log("entering test state");
+        _gameArea = self;
+        Addressables.LoadAssetAsync<GameObject>("ScoreScreen").Completed += OnLoadLevelDone;
     }
-
+    private void OnLoadLevelDone(AsyncOperationHandle<GameObject> obj)
+    {
+        _levelPrefab = GameObject.Instantiate(obj.Result, _gameArea.transform, false);
+        _levelPrefab.GetComponent<ScoreScreen>().correctAnswer.text = String.Format("Correct Answers : {0}", ScoreData.CorrectAnswers.ToString());
+        _levelPrefab.GetComponent<ScoreScreen>().incorrectAnswer.text = String.Format("Incorrect Answers : {0}", ScoreData.IncorrectAnswers.ToString());
+        //_levelPrefab.GetComponent<Level>().LevelCompletedEvent += TransitonLevel;
+    }
     public void Execute()
     {
         Debug.Log("updating test state");

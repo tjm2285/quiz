@@ -50,6 +50,7 @@ public class Level : MonoBehaviour
         inFeedback = true;
         if (correctAnswer == buttonValue)
         {
+            ScoreData.CorrectAnswers++;
             //good job
             button.SetColors(Color.green);
             SetFeedbackText( "That's Correct: Good Job", Color.green);
@@ -57,6 +58,7 @@ public class Level : MonoBehaviour
         }
         else
         {
+            ScoreData.IncorrectAnswers++;
             //try again
             button.SetColors(Color.red);
             SetFeedbackText("Sorry that's incorrect: Try Again", Color.red);
