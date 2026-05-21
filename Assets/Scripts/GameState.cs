@@ -30,6 +30,7 @@ public class GameState : IState
         
         StartGame("quiz1");
     }
+    //loads game data
     private void StartGame(string levelName)
     {
         Addressables.LoadAssetAsync<TextAsset>(levelName).Completed += OnLoadDone;
@@ -52,6 +53,7 @@ public class GameState : IState
         Addressables.LoadAssetAsync<GameObject>(levelName).Completed += OnLoadLevelDone;
     }
 
+    //builds level after loading prefab
     private void OnLoadLevelDone(AsyncOperationHandle<GameObject> obj)
     {
         var level = new LevelFactory();
@@ -60,6 +62,7 @@ public class GameState : IState
         _levelPrefab.GetComponent<Level>().LevelCompletedEvent += TransitonLevel;
     }
 
+    //decides if games is complete or if there are more rounds to play
     private void TransitonLevel()
     {
         if (_currentRound >= _gameData.Rounds.Length - 1)

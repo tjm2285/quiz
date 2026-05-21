@@ -10,6 +10,7 @@ public class Game : MonoBehaviour
     GameState _gameState;
     ScoreScreenState _scoreState;
     StateMachine stateMachine = new StateMachine();
+    //entry point sets up known states. enters game state
     void Start()
     {
         _gameState = new GameState();
@@ -23,12 +24,14 @@ public class Game : MonoBehaviour
         stateMachine.ChangeState("GameState", _gameArea);
     }
 
+    //when game state invokes game complete event this method is used to change state to load the score screen
     private void TransToScore()
     {
         _gameState.GameCompletedEvent -= TransToScore;
         _scoreState.ReplayEvent += TransToGame;
         stateMachine.ChangeState("ScoreScreenState", _gameArea);
     }
+    //when score screen state replay button is pressed this method is used to change state to load the game state again
     private void TransToGame()
     {
         _scoreState.ReplayEvent -= TransToGame;

@@ -12,7 +12,6 @@ public class Level : MonoBehaviour
     public GameObject[] buttons;
     
     private string correctAnswer;
-    private int tries = 0;
     private bool inFeedback = false;
     
     public delegate void LevelCompleteHandler();
@@ -20,10 +19,9 @@ public class Level : MonoBehaviour
     
     public void Initilize(RoundData data)
     {
-       
         PopulateLevel(data);
     }
-
+    //fills level with round data.
     public void PopulateLevel(RoundData data)
     {
         question.text = data.Question;
@@ -43,10 +41,11 @@ public class Level : MonoBehaviour
             buttons[i].GetComponent<SimpleButton>().SimpleButtonPressedChanged += ValidateAnswer;
         }
     }
+    //checks for if selection is a correct answer. shows appropriate feedback
     private void ValidateAnswer(SimpleButton button,  string buttonValue)
     {
         if (inFeedback) return;
-        tries++;
+        
         inFeedback = true;
         if (correctAnswer == buttonValue)
         {
@@ -65,7 +64,7 @@ public class Level : MonoBehaviour
             ResetLevel();
         }
     }
-
+    //cleans up level objects
     IEnumerator EndLevel()
     {
         for (int i = 0; i < buttons.Length; i++)
@@ -82,12 +81,12 @@ public class Level : MonoBehaviour
         }
         inFeedback = false;
     }
-
+    //resets level on replay
     private void ResetLevel()
     {
-        StartCoroutine(WaitForCamera());
+        StartCoroutine(WaitForReset());
     }
-    IEnumerator WaitForCamera()
+    IEnumerator WaitForReset()
     {
         yield return new WaitForSeconds(1);
         SetFeedbackText("", Color.white);
@@ -103,7 +102,7 @@ public class Level : MonoBehaviour
         feedbackText.text = text;
         feedbackText.color = color;
     }
-
+    //method for shuffling list. used to randomized which button gets the right answer.
     public static void Shuffle<T>(IList<T> ts) {
         var count = ts.Count;
         var last = count - 1;

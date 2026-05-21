@@ -21,7 +21,6 @@ public class ScoreScreenState : IState
         _levelPrefab.GetComponent<ScoreScreen>().correctAnswer.text = String.Format("Correct Answers : {0}", ScoreData.CorrectAnswers.ToString());
         _levelPrefab.GetComponent<ScoreScreen>().incorrectAnswer.text = String.Format("Incorrect Answers : {0}", ScoreData.IncorrectAnswers.ToString());
         _levelPrefab.GetComponent<ScoreScreen>().replayButton.GetComponent<ReplayButton>().ReplayButtonPressedChanged += DoReplay;
-        //_levelPrefab.GetComponent<Level>().LevelCompletedEvent += TransitonLevel;
     }
 
     private void DoReplay()

@@ -35,7 +35,7 @@ public class StateMachine
     {
         if (currentState != null) currentState.Execute();
     }
-    //Extras
+    
     public void addState(string name, IState state)
     {
         if (states.Count > 0)
