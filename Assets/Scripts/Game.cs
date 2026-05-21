@@ -3,58 +3,29 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using Newtonsoft.Json;
-public partial class Game : MonoBehaviour
+public class Game : MonoBehaviour
 {
     public GameObject _gameArea;
-    
-    private int _currentRound = 0;
-    private GameData _gameData;
-    private GameObject  _levelPrefab;
+   
+    GameState _gameState;
+    StateMachine stateMachine = new StateMachine();
     void Start()
     {
-        StartGame("quiz1");
-    }
-    private void StartGame(string levelName)
-    {
-        Addressables.LoadAssetAsync<TextAsset>(levelName).Completed += OnLoadDone;
-    }
-    private void OnLoadDone(AsyncOperationHandle<TextAsset> handle )
-    {
-        if (handle.Status == AsyncOperationStatus.Succeeded)
-        {
-            string rawJson = handle.Result.text;
-            
-            _gameData = JsonConvert.DeserializeObject<GameData>(rawJson);
-            LoadGame(_gameData.gameType);
-            
-            Addressables.Release(handle);
-        }
-    
+        _gameState = new GameState();
+        _gameState.GameCompletedEvent += TransToScore;
+        stateMachine.addState("GameState", _gameState);
+        stateMachine.addState("ScoreScreenState", new ScoreScreenState());
+        stateMachine.ChangeState("GameState", _gameArea);
     }
 
-    private void LoadGame(string levelName = null)
+    private void TransToScore()
     {
-        Addressables.LoadAssetAsync<GameObject>(levelName).Completed += OnLoadLevelDone;
+        _gameState.GameCompletedEvent -= TransToScore;
+        stateMachine.ChangeState("ScoreScreenState", _gameArea);
     }
 
-    private void OnLoadLevelDone(AsyncOperationHandle<GameObject> obj)
+    void Update()
     {
-        var level = new LevelFactory();
-        _levelPrefab = level.BuildLevel(obj.Result, _gameData.Rounds[_currentRound]);
-        _levelPrefab.transform.SetParent(_gameArea.transform, false);
-        _levelPrefab.GetComponent<Level>().LevelCompletedEvent += TransitonLevel;
-    }
-
-    private void TransitonLevel()
-    {
-        if (_currentRound > _gameData.Rounds.Length - 1)
-        {
-            //move to endscreen
-        }
-        else
-        {
-            _currentRound++;
-            _levelPrefab.GetComponent<Level>().PopulateLevel(_gameData.Rounds[_currentRound]);
-        }
+        stateMachine.Update();
     }
 }
