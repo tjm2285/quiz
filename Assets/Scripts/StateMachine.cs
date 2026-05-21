@@ -6,7 +6,6 @@ public class StateMachine
     IState currentState;
     string currentState_name;
     Dictionary<string, IState> states;
-    List<string> blocked_states = new List<string>();
     
     public StateMachine()
     {
@@ -22,8 +21,7 @@ public class StateMachine
         }
         if (newState == currentState)
             return;
-        if (blocked_states.Contains(newState_name))
-            return;
+       
         if (currentState != null)
             currentState.Exit();
         
@@ -49,30 +47,5 @@ public class StateMachine
         }
         states.Add(name, state);
 
-    }
-    public bool hasState(string newState_name)
-    {
-        return states.ContainsKey(newState_name);
-    }
-    public string getState()
-    {
-        return currentState_name;
-    }
-    public IState getStateClass()
-    {
-        return currentState;
-    }
-    public bool isOnState(string state)
-    {
-        return state == currentState_name;
-    }
-    public void blockState(string state)
-    {
-        if(!blocked_states.Contains(state))
-            blocked_states.Add(state);
-    }
-    public void unblockState(string state)
-    {
-        blocked_states.Remove(state);
     }
 }

@@ -53,7 +53,7 @@ public class Level : MonoBehaviour
             ScoreData.CorrectAnswers++;
             //good job
             button.SetColors(Color.green);
-            SetFeedbackText( "That's Correct: Good Job", Color.green);
+            SetFeedbackText( "That's Correct: Good Job", new Color(0,  0.8f, 0.09f));
             StartCoroutine(EndLevel());
         }
         else
@@ -75,7 +75,7 @@ public class Level : MonoBehaviour
         
         yield return new WaitForSeconds(1);
         LevelCompletedEvent?.Invoke();
-        SetFeedbackText("--------", Color.white);
+        SetFeedbackText("", Color.white);
         foreach (var button in buttons)
         {
             button.GetComponent<SimpleButton>().SetColors(Color.white);
@@ -90,7 +90,7 @@ public class Level : MonoBehaviour
     IEnumerator WaitForCamera()
     {
         yield return new WaitForSeconds(1);
-        SetFeedbackText("--------", Color.white);
+        SetFeedbackText("", Color.white);
         foreach (var button in buttons)
         {
             button.GetComponent<SimpleButton>().SetColors(Color.white);
