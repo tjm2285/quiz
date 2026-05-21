@@ -8,4 +8,5 @@ public class ScoreScreen : MonoBehaviour
 {
    public TextMeshProUGUI correctAnswer;
    public TextMeshProUGUI incorrectAnswer;
+   public GameObject replayButton;
 }

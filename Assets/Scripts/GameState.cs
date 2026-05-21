@@ -64,6 +64,7 @@ public class GameState : IState
     {
         if (_currentRound >= _gameData.Rounds.Length - 1)
         {
+            _levelPrefab.GetComponent<Level>().LevelCompletedEvent -= TransitonLevel;
             GameCompletedEvent?.Invoke();
         }
         else
@@ -74,6 +75,9 @@ public class GameState : IState
     }
     public void Exit()
     {
-        _levelPrefab.SetActive(false);
+        _currentRound = 0;
+        _isExecuting = false;
+       
+       GameObject.Destroy(_levelPrefab);
     }
 }

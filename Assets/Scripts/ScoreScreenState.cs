@@ -8,7 +8,8 @@ public class ScoreScreenState : IState
 {
     private GameObject  _gameArea;
     private GameObject  _levelPrefab;
-    
+    public delegate void ReplayHandler();
+    public event ReplayHandler ReplayEvent;
     public void Enter(GameObject self)
     {
         _gameArea = self;
@@ -19,15 +20,24 @@ public class ScoreScreenState : IState
         _levelPrefab = GameObject.Instantiate(obj.Result, _gameArea.transform, false);
         _levelPrefab.GetComponent<ScoreScreen>().correctAnswer.text = String.Format("Correct Answers : {0}", ScoreData.CorrectAnswers.ToString());
         _levelPrefab.GetComponent<ScoreScreen>().incorrectAnswer.text = String.Format("Incorrect Answers : {0}", ScoreData.IncorrectAnswers.ToString());
+        _levelPrefab.GetComponent<ScoreScreen>().replayButton.GetComponent<ReplayButton>().ReplayButtonPressedChanged += DoReplay;
         //_levelPrefab.GetComponent<Level>().LevelCompletedEvent += TransitonLevel;
     }
+
+    private void DoReplay()
+    {
+        _levelPrefab.GetComponent<ScoreScreen>().replayButton.GetComponent<ReplayButton>().ReplayButtonPressedChanged -= DoReplay;
+        ReplayEvent?.Invoke();
+    }
+
     public void Execute()
     {
-        Debug.Log("updating test state");
+        
     }
 
     public void Exit()
     {
-        Debug.Log("exiting test state");
+        GameObject.Destroy(_levelPrefab);
+        
     }
 }
